@@ -112,7 +112,7 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
         align-items: center;
-        gap: clamp(2rem, 7vw, 6.25rem);
+        gap: 2rem clamp(2rem, 7vw, 6.25rem);
         padding-block: clamp(2.8rem, 5.4vw, 4.75rem);
     }
     .role { color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: .045em; }
@@ -134,8 +134,18 @@
     .profile-distinction strong { font-size: .95rem; line-height: 1.45; }
     .profile-distinction:hover strong { text-decoration: underline; }
     #cast-program { scroll-margin-top: 7rem; }
-    .hero-topics { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: .95rem 0 0; list-style: none; }
-    .hero-topics li { padding: .2rem .55rem; background: var(--accent-bg); color: var(--accent); border-radius: .25rem; font-size: .77rem; font-weight: 600; }
+    .research-bio { grid-column: 1 / -1; color: var(--body); font-size: .97rem; }
+    .research-bio strong { color: var(--ink); }
+    .research-bio p + p { margin-top: .8rem; }
+    .hero-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding: 0; margin: 1.3rem 0; list-style: none; }
+    .hero-topics li { border-top: 1px solid var(--border); padding-top: .7rem; font-size: .92rem; }
+    .hero-topics strong { display: block; color: var(--accent); margin-bottom: .25rem; }
+    .research-bio .lab-link { font-size: .9rem; color: var(--muted); }
+    .lab-link a { color: var(--accent); font-weight: 650; }
+    @media (max-width: 800px) {
+        .hero-topics { grid-template-columns: 1fr; gap: .75rem; }
+        .research-bio { padding-top: 1rem; }
+    }
     .social-links { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; margin-top: 1rem; }
     .social-btn { color: var(--ink); font-size: .85rem; font-weight: 650; }
     .social-btn:hover { color: var(--accent); }
@@ -365,11 +375,8 @@
             <p class="role" data-zh="国防科技大学 · 计算机科学与技术博士研究生">PhD Student in Computer Science &amp; Technology · NUDT</p>
             <h1 id="about-title" data-zh="刘志钊">Zhizhao Liu</h1>
             <div class="bio-text">
-                <p data-zh="我在国防科技大学攻读博士学位，研究自然语言处理，聚焦大语言模型的推理优化与后训练优化。">
-                    I study natural language processing at the National University of Defense Technology, focusing on how to improve reasoning and post-training for large language models.
-                </p>
-                <p data-zh="本科毕业于东北大学，研究中也借鉴机械工程与计算数学的跨学科方法。">
-                    I received my bachelor's degree from Northeastern University and draw on methods from mechanical engineering and computational mathematics.
+                <p data-zh="你好！我是刘志钊（Zhizhao Liu），现为国防科技大学计算机学院计算机科学与技术专业博士研究生。2024 年，我本科毕业于东北大学软件学院软件工程专业。">
+                    Hi! I’m Zhizhao Liu (刘志钊), a Ph.D. student in Computer Science and Technology at the College of Computer Science and Technology, National University of Defense Technology (NUDT). I received my B.Eng. in Software Engineering from the Software College of Northeastern University (NEU) in 2024.
                 </p>
             </div>
             <a class="profile-distinction" href="#cast-program">
@@ -377,11 +384,6 @@
                 <strong data-zh="中国科协青年科技人才培育工程（博士生项目）">Young Sci-Tech Talent Cultivation Program (PhD Program)</strong>
                 <span data-zh="培育期 2026.10–2028.10">Program period · Oct 2026 – Oct 2028</span>
             </a>
-            <ul class="hero-topics" role="list">
-                <li data-zh="自然语言处理">Natural language processing</li>
-                <li data-zh="大模型推理优化">LLM reasoning optimization</li>
-                <li data-zh="大模型后训练优化">LLM post-training optimization</li>
-            </ul>
             <div class="social-links">
                 <a href="mailto:liuzhizhao@nudt.edu.cn" class="social-btn" title="Email" aria-label="Email" data-zh-title="邮箱" data-zh-label="邮箱"><span data-zh="邮箱">Email</span></a>
                 <a href="https://github.com/lzz335" target="_blank" rel="noopener" class="social-btn" title="GitHub" aria-label="GitHub">GitHub</a>
@@ -395,6 +397,18 @@
                 <span class="media-fallback" aria-hidden="true" hidden>ZL</span>
             </div>
             <p class="location" data-zh="中国 · 长沙">Changsha, China</p>
+        </div>
+        <div class="research-bio">
+            <p data-zh-html="我的研究方向是<strong>自然语言处理（NLP）与大语言模型（LLMs）</strong>，尤其关注推理优化与后训练优化。我希望探索如何在有限的计算资源下，提升大语言模型的推理能力、训练效率与可靠性。">My research focuses on <strong>natural language processing (NLP) and large language models (LLMs)</strong>, particularly reasoning and post-training. I study how to improve reasoning, training efficiency, and reliability under limited computational budgets.</p>
+            <ul class="hero-topics" role="list">
+                <li><strong data-zh="大语言模型推理优化">LLM Reasoning</strong><span data-zh="推理时计算扩展、动态计算资源分配、过度思考与推理效率优化。">Test-time scaling, adaptive compute allocation, overthinking, and efficient reasoning.</span></li>
+                <li><strong data-zh="大语言模型后训练">LLM Post-training</strong><span data-zh="基于可验证奖励的强化学习（RLVR）、训练数据调度、课程学习与在线难度估计。">Reinforcement learning with verifiable rewards (RLVR), training data scheduling, curriculum learning, and online difficulty estimation.</span></li>
+                <li><strong data-zh="可信大语言模型">Trustworthy LLMs</strong><span data-zh="不确定性估计、模型幻觉、知识冲突与价值对齐。">Uncertainty estimation, hallucinations, knowledge conflicts, and value alignment.</span></li>
+            </ul>
+            <p data-zh-html="我以第一作者或共同第一作者身份撰写的多篇论文已在 <strong>ICLR、The Web Conference（WWW）</strong> 发表或获录用，参与的合作研究也已获 <strong>NeurIPS、AAAI</strong> 录用。">My first-author and co-first-author papers have been published at or accepted to <strong>ICLR and The Web Conference (WWW)</strong>. I have also contributed to collaborative research accepted at <strong>NeurIPS and AAAI</strong>.</p>
+            <p data-zh="科研之外，我也对算法设计、数学建模、软件开发与开源技术感兴趣。我曾获得全国大学生数学竞赛国家级一等奖、美国大学生数学建模竞赛特等奖提名（Finalist），并指导学生获得中国研究生数学建模竞赛全国一等奖。">Beyond research, I enjoy algorithm design, mathematical modeling, software development, and open-source work. I received the National First Prize in the Chinese Mathematics Competitions and the Finalist Award in the Mathematical Contest in Modeling (MCM). I also mentored students who won the National First Prize in the China Graduate Mathematical Contest in Modeling.</p>
+            <p data-zh-html="我尤其好奇，如何让大语言模型<strong>更高效地学习、更合理地思考、更可靠地回答问题</strong>？欢迎对相关方向感兴趣的同学和研究者通过邮件与我交流，探讨科研合作。">I’m especially curious about how we can help LLMs <strong>learn more efficiently, reason more effectively, and respond more reliably</strong>. Feel free to email me to discuss research ideas or potential collaborations.</p>
+            <p class="lab-link"><span data-zh="组内大佬">Lab star</span> <a href="https://wangjiahuanml.github.io/" target="_blank" rel="noopener" data-zh="@王佳欢">@Jiahuan Wang</a></p>
         </div>
     </section>
 
